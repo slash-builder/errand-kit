@@ -5,6 +5,20 @@ and the crate follows [Semantic Versioning](https://semver.org/) (pre-1.0: a bre
 
 ## [Unreleased]
 
+## [0.1.1](https://github.com/slash-builder/errand-kit/compare/v0.1.0...v0.1.1) - 2026-12-04
+
+### Fixed
+
+- build clean on current stable ([#9](https://github.com/slash-builder/errand-kit/pull/9))
+
+### Other
+
+- *(deps)* Bump jsonschema from 0.30.0 to 0.61.2 ([#3](https://github.com/slash-builder/errand-kit/pull/3))
+- *(deps)* Bump sha2 from 0.10.9 to 0.11.3 ([#4](https://github.com/slash-builder/errand-kit/pull/4))
+- *(deps)* Bump globset from 0.4.20 to 0.4.22 ([#6](https://github.com/slash-builder/errand-kit/pull/6))
+- *(deps)* Bump clap from 4.6.7 to 4.6.9 ([#12](https://github.com/slash-builder/errand-kit/pull/12))
+- *(deps)* bump pin-project-lite off the yanked 0.2.17 ([#16](https://github.com/slash-builder/errand-kit/pull/16))
+
 ### Changed
 - Inspect-only gate commands resolve program names through a fixed `PATH` (`/usr/bin:/bin`); only recipes that opt in to `gate_commands_execute_tree` use the Kit's own `PATH`.
 - The patch builder now enforces its git output cap while git writes, not only when the output is read.
