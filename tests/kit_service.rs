@@ -56,7 +56,12 @@ fn mandatory_and_agent_ops_round_trip() -> Result<(), Box<dyn std::error::Error>
         .unwrap_or_default();
     assert_eq!(ops, OPS);
     assert_eq!(replies[1]["data"]["status"], "ok");
-    assert_eq!(replies[3]["data"]["status"], "pass");
+    let expected_sandbox_status = if cfg!(feature = "test-sandbox") {
+        "warn"
+    } else {
+        "pass"
+    };
+    assert_eq!(replies[3]["data"]["status"], expected_sandbox_status);
     assert_eq!(
         replies[4]["data"]["risks"].as_array().map(Vec::len),
         Some(4)
