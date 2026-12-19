@@ -33,6 +33,7 @@ pub mod engine;
 pub mod error;
 pub mod gates;
 pub mod governor;
+pub mod kit_service;
 pub mod outbox;
 pub mod patchmake;
 pub mod sandbox;

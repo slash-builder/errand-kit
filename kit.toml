@@ -1,0 +1,55 @@
+# BenixOS Kit service manifest for Errand Kit (`agent`, line 0.2 row 10).
+# Replace entry.sha256 with the built binary's lowercase SHA-256 at package/lock time.
+schema = 1
+kind   = "kit-service"
+
+[kit]
+name    = "agent"
+version = "0.1.0"
+benixos = "0.2"
+class   = "system"
+
+[service]
+hearth    = "benixos.agent/1"
+entry     = { form = "binary", path = "libexec/benixos/benixos-agent", sha256 = "0000000000000000000000000000000000000000000000000000000000000000" }
+exec      = "native"
+placement = "node-local"
+needs     = { gpu = "none" }
+requires  = ["storage@1", "inference@1"]
+provides  = ["agent@1"]
+
+[service.grants]
+agent_submit  = "submit a bounded errand task"
+agent_approve = "approve and land an errand hand-back"
+
+[service.limits]
+memory_mb  = 1024
+cpu_shares = 200
+pids       = 128
+
+[service.state]
+partitions = ["household/shared"]
+dir        = "agent"
+
+[[cli.verb]]
+name = "status"
+op   = "agent.status"
+help = "Inspect agent service status and contract schema"
+
+[[cli.verb]]
+name = "risks"
+op   = "agent.risks"
+help = "List risk tiers and tool allowlists"
+
+[[cli.verb]]
+name = "validate"
+op   = "agent.validate"
+help = "Validate a task risk policy payload"
+
+[[doctor.check]]
+id       = "contract-ready"
+severity = "info"
+
+[[doctor.check]]
+id       = "sandbox-policy"
+severity = "warn"
