@@ -7,7 +7,6 @@
 #![deny(missing_docs)]
 
 use std::io;
-use std::os::unix::process::CommandExt;
 
 use errand_kit::kit_service::{serve_stream, AgentKitService};
 
@@ -28,6 +27,13 @@ fn main() {
         return;
     }
 
+    reexec_from_fd3();
+}
+
+#[cfg(unix)]
+fn reexec_from_fd3() -> ! {
+    use std::os::unix::process::CommandExt;
+
     if std::env::var("BENIX_ENDPOINT_FD").as_deref() != Ok("3") {
         eprintln!("benixos-agent: expected BENIX_ENDPOINT_FD=3 (or --serve-stdio)");
         std::process::exit(2);
@@ -47,4 +53,10 @@ fn main() {
         .exec();
     eprintln!("benixos-agent: exec failed: {err}");
     std::process::exit(70);
+}
+
+#[cfg(not(unix))]
+fn reexec_from_fd3() -> ! {
+    eprintln!("benixos-agent: BENIX_ENDPOINT_FD=3 requires Unix; pass --serve-stdio");
+    std::process::exit(2);
 }
