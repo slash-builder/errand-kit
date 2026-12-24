@@ -1,6 +1,6 @@
 [package]
 name = "slashbuilder-errand-kit"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 rust-version = "1.94"
 description = "Gated, sandboxed agent runs for the SlashBuilder Kit ecosystem: credentials are dropped, the verdict is computed in code, and the hand-back waits for consent."
